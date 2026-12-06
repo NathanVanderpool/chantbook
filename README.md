@@ -30,6 +30,10 @@ Then visit http://localhost:8000
     there-is-the-body.html            chant page  + -print.html sheet
     there-is-love.html                chant page  + -print.html sheet
     be-just-the-way-you-are.html      chant page  + -print.html sheet
+    come-on-into-my-heart.html        unrecorded chant page + -print.html sheet
+    du-wirst-geliebt.html             unrecorded chant page + -print.html sheet
+    i-will-decide.html                unrecorded chant page + -print.html sheet
+    tools/unrecorded/                 generator for the unrecorded chant pages
     assets/                           logo, CC badge, score data (JSON)
     audio/                            studio recordings (mp3)
     support.js                        page runtime (required by every page)
@@ -68,6 +72,22 @@ To update a chant's music, re-export the score and regenerate its JSON.
    `DEG` chord map, the `fetch()` path for the score JSON, and the audio `src`.
 4. Add it to the `chants` list in `index.html`.
 5. Copy a print sheet the same way.
+
+## Adding an unrecorded chant
+
+Unrecorded chants get a reduced page: words, chords, instrument picker, chord
+boxes, key stepper and print sheet, plus a note inviting someone to sponsor
+the recording. No harmony player, no audio.
+
+1. Add the chant to `tools/unrecorded/chants.json`: slug, title, names, key
+   (`F`, `Dm`, …) and the text, with chords in brackets where they change:
+
+       [F]Pain and in[C]tensity
+
+   A blank line starts a new verse. `[Am]\u2003\u2003[]Words` puts a chord
+   on a gap before the words. Slash chords like `C/E` work.
+2. Run `python3 tools/unrecorded/gen.py tools/unrecorded/chants.json .`
+3. Add it to `unrecordedLinked` in `index.html`.
 
 ## License
 

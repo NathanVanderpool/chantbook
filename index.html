@@ -60,7 +60,14 @@ summary::-webkit-details-marker{display:none;}
     <div style="font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:#7d6a51;">More Agapic Chants</div>
     <p style="color:#6f5f4a;font-size:17px;margin-top:8px;max-width:560px;">Made and sung with people, not yet recorded.</p>
     <div style="margin-top:18px;display:flex;flex-direction:column;gap:10px;">
-      <sc-for list="{{ unrecorded }}" as="c" hint-placeholder-count="7">
+      <sc-for list="{{ unrecordedLinked }}" as="c" hint-placeholder-count="3">
+        <a href="{{ c.href }}" style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;color:inherit;">
+          <span style="font-family:'Cormorant Garamond',serif;font-size:23px;color:#4a3b2b;">{{ c.title }}</span>
+          <span style="font-style:italic;color:#8d7c63;font-size:16px;">with {{ c.names }}</span>
+          <span style="font-size:15px;color:#cf6038;">words &amp; chords →</span>
+        </a>
+      </sc-for>
+      <sc-for list="{{ unrecordedPlain }}" as="c" hint-placeholder-count="4">
         <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;">
           <span style="font-family:'Cormorant Garamond',serif;font-size:23px;color:#4a3b2b;">{{ c.title }}</span>
           <span style="font-style:italic;color:#8d7c63;font-size:16px;">with {{ c.names }}</span>
@@ -114,13 +121,15 @@ class Component extends DCLogic {
         { title: "There Is Love, You Are Loved", names: "Caro and Vivian", note: "", href: "there-is-love.html", art: "assets/art-there-is-love.jpg" },
         { title: "Be Just the Way You Are", names: "Jim", note: "", href: "be-just-the-way-you-are.html", art: "assets/art-be-just.jpg" }
       ],
-      unrecorded: [
-        { title: "I Will Decide", names: "Carrie" },
-        { title: "Into My Heart", names: "Wissam" },
+      unrecordedLinked: [
+        { title: "Come On Into My Heart", names: "Wissam", href: "come-on-into-my-heart.html" },
+        { title: "Du wirst geliebt", names: "Samuel and Markus", href: "du-wirst-geliebt.html" },
+        { title: "I Will Decide", names: "Carrie", href: "i-will-decide.html" }
+      ],
+      unrecordedPlain: [
         { title: "Lines of Pain and Beauty", names: "Mikael" },
         { title: "Trust In Life", names: "Florencia" },
         { title: "Do Nothing", names: "James" },
-        { title: "Du bist geliebt", names: "Samuel" },
         { title: "Everything I Need (is in my body)", names: "Monica" }
       ],
       mystics: [

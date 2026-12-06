@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Du wirst geliebt · Chantbook</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<script src="word-timing.js"></script>
+<style>
+body{margin:0;background:#f6efe1;color:#4a3b2b;font-family:'EB Garamond',serif;font-size:18px;line-height:1.6;}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;opacity:.05;z-index:60;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");}
+a{color:#cf6038;text-decoration:none;}a:hover{color:#a8451f;}
+p,h1,h2,h3{text-wrap:pretty;margin:0;}
+button{font-family:'EB Garamond',serif;}
+</style>
+</helmet>
+<div>
+<header style="max-width:1180px;margin:0 auto;padding:36px 24px 0;box-sizing:border-box;text-align:center;">
+  <a href="index.html" style="display:block;width:76px;margin:0 auto;"><img src="assets/agapic-logo.jpg" alt="Agapic Chants — all chants" style="width:76px;height:76px;object-fit:cover;border-radius:50%;display:block;" /></a>
+  <div style="margin-top:12px;font-size:15px;"><a href="index.html">← All chants</a></div>
+  <div style="margin-top:12px;font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#7d6a51;">Agapic Chants · Chantbook</div>
+</header>
+
+<section data-screen-label="Du wirst geliebt" style="background:#efe4d0;margin-top:36px;padding:44px 24px 40px;">
+<main style="max-width:820px;margin:0 auto;width:100%;box-sizing:border-box;">
+  <h1 style="font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(38px,4.4vw,58px);line-height:1.12;color:#2f2419;">{{ title }}</h1>
+  <p style="font-style:italic;color:#7f6d55;font-size:19px;margin-top:6px;">with {{ names }}</p>
+
+  <div style="margin-top:24px;background:#fbf6ec;border:1px dashed #c9b48f;border-radius:8px;padding:18px 22px;max-width:640px;">
+    <div style="font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#96754c;">Not recorded yet</div>
+    <p style="font-size:17px;color:#5c4b38;margin-top:6px;">There's no recording of this chant yet. This page is for you if you've sung it with me and want to keep singing it at home. The words and chords are below, in whatever key suits your voice.</p>
+    <p style="font-size:17px;color:#5c4b38;margin-top:10px;">Would you like to help get this one recorded? A studio recording takes arranging, rehearsals, studio time, and mixing. If you'd like to sponsor it, <a href="{{ sponsorHref }}">write to me</a> and we'll talk it through.</p>
+  </div>
+  <p style="font-size:15px;color:#6f5f4a;margin-top:12px;">Free to sing &amp; share · <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a></p>
+</main>
+</section>
+
+<sc-if value="{{ hasInstruction }}" hint-placeholder-val="{{ false }}">
+<section style="padding:36px 24px 0;">
+  <div style="max-width:760px;margin:0 auto;display:flex;gap:16px;align-items:center;">
+    <img src="assets/agapic-logo.jpg" alt="" style="flex:0 0 auto;width:44px;height:44px;object-fit:cover;border-radius:50%;" />
+    <p style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:20px;line-height:1.5;color:#5c4b38;">{{ instruction }}</p>
+  </div>
+</section>
+</sc-if>
+
+<main id="pick" style="max-width:820px;margin:0 auto;width:100%;padding:48px 24px 0;box-sizing:border-box;">
+  <div style="font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:#7d6a51;">Pick your instrument</div>
+  <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:18px;">
+    <sc-for list="{{ instruments }}" as="i" hint-placeholder-count="4">
+      <button onClick="{{ i.pick }}" style="{{ i.style }}">
+        <span style="display:block;font-size:30px;line-height:1.2;">{{ i.icon }}</span>
+        <span style="display:block;font-size:15px;color:#5c4b38;margin-top:2px;">{{ i.label }}</span>
+      </button>
+    </sc-for>
+  </div>
+
+  <sc-if value="{{ showTools }}" hint-placeholder-val="{{ false }}">
+    <div style="margin-top:22px;">
+      <p style="font-style:italic;color:#6f5f4a;">Whatever you know, there's a way to play this.</p>
+
+      <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:22px;">
+        <sc-for list="{{ playCards }}" as="c" hint-placeholder-count="2">
+          <button onClick="{{ c.pick }}" style="{{ c.style }}">
+            <span style="display:block;font-family:'Cormorant Garamond',serif;font-size:23px;color:#2f2419;">{{ c.title }}</span>
+            <span style="display:block;font-size:16px;color:#6f5f4a;margin-top:4px;">{{ c.body }}</span>
+          </button>
+        </sc-for>
+      </div>
+      <sc-if value="{{ playDetail }}" hint-placeholder-val="{{ false }}">
+        <p style="font-size:16px;color:#6f5f4a;margin-top:12px;max-width:560px;">{{ playDetail }}</p>
+      </sc-if>
+
+      <div style="display:flex;gap:24px;flex-wrap:wrap;align-items:flex-end;margin-top:26px;">
+        <div style="order:{{ keyOrder }};">
+          <div style="font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#96754c;margin-bottom:6px;">Key</div>
+          <div style="display:flex;align-items:stretch;height:48px;">
+            <button onClick="{{ keyDown }}" style="width:42px;border:1px solid #c9b48f;border-right:none;border-radius:8px 0 0 8px;background:#fbf6ec;color:#4a3b2b;font-size:20px;cursor:pointer;box-shadow:0 2px 0 #d5c1a0, 0 3px 6px rgba(47,36,25,.12);">−</button>
+            <div style="min-width:52px;border:1px solid #c9b48f;background:#fbf6ec;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:24px;color:#2f2419;padding:4px 10px;box-sizing:border-box;">{{ keyName }}</div>
+            <button onClick="{{ keyUp }}" style="width:42px;border:1px solid #c9b48f;border-left:none;border-radius:0 8px 8px 0;background:#fbf6ec;color:#4a3b2b;font-size:20px;cursor:pointer;box-shadow:0 2px 0 #d5c1a0, 0 3px 6px rgba(47,36,25,.12);">+</button>
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;order:{{ boxesOrder }};">
+          <button onClick="{{ shapesBtnAction }}" aria-label="Chord boxes" style="{{ shapesBtnStyle }}"><span style="display:inline-flex;align-items:center;justify-content:center;transform:scale(.62);transform-origin:center;margin:-12px -16px;">{{ shapesIcon }}</span></button>
+        </div>
+        <sc-if value="{{ showCapoTool }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;gap:10px;align-items:center;order:3;">
+            <button onClick="{{ toggleCapo }}" style="{{ capoBtnStyle }}">Capo</button>
+            <div style="display:flex;align-items:stretch;height:48px;opacity:{{ capoOpacity }};">
+              <button onClick="{{ capoDown }}" style="width:34px;border:1px solid #c9b48f;border-right:none;border-radius:8px 0 0 8px;background:#fbf6ec;color:#4a3b2b;font-size:18px;cursor:pointer;box-shadow:0 2px 0 #d5c1a0, 0 3px 6px rgba(47,36,25,.12);">−</button>
+              <input value="{{ capoFret }}" onChange="{{ capoInput }}" inputMode="numeric" style="width:44px;border:1px solid #c9b48f;background:#fbf6ec;text-align:center;font-family:'Cormorant Garamond',serif;font-size:22px;color:#2f2419;padding:4px 0;box-sizing:border-box;" />
+              <button onClick="{{ capoUp }}" style="width:34px;border:1px solid #c9b48f;border-left:none;border-radius:0 8px 8px 0;background:#fbf6ec;color:#4a3b2b;font-size:18px;cursor:pointer;box-shadow:0 2px 0 #d5c1a0, 0 3px 6px rgba(47,36,25,.12);">+</button>
+            </div>
+          </div>
+        </sc-if>
+        <sc-if value="{{ keyNote }}" hint-placeholder-val="{{ false }}">
+          <span style="font-size:16px;font-style:italic;color:#6f5f4a;padding-bottom:10px;">{{ keyNote }}</span>
+        </sc-if>
+      </div>
+
+      <sc-if value="{{ showBoxes }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;gap:22px;flex-wrap:wrap;margin-top:24px;">
+          <sc-for list="{{ boxes }}" as="b" hint-placeholder-count="3">
+            <div style="text-align:center;">
+              <div>{{ b.el }}</div>
+              <div style="font-size:16px;color:#4a3b2b;margin-top:2px;">{{ b.name }}</div>
+            </div>
+          </sc-for>
+        </div>
+        <div style="margin-top:18px;">
+          <button onClick="{{ toggleMinis }}" style="{{ miniBtnStyle }}">Chord boxes everywhere</button>
+        </div>
+      </sc-if>
+    </div>
+  </sc-if>
+
+  <div id="lyrics" style="margin-top:40px;">
+    <sc-for list="{{ lyricStanzas }}" as="st" hint-placeholder-count="1">
+      <div style="margin-bottom:30px;">
+        <sc-for list="{{ st }}" as="ln" hint-placeholder-count="2">
+          <div style="margin-bottom:6px;">
+            <sc-if value="{{ ln.showStrip }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-end;margin-bottom:6px;">
+                <sc-for list="{{ ln.chords }}" as="c" hint-placeholder-count="2">
+                  <span style="display:flex;flex-direction:column;align-items:center;gap:3px;font-size:15px;font-weight:700;letter-spacing:.04em;color:#cf6038;font-family:'EB Garamond',serif;line-height:1;">{{ c.ch }}{{ c.box }}</span>
+                </sc-for>
+              </div>
+            </sc-if>
+            <div style="font-size:0;">
+            <sc-for list="{{ ln.segs }}" as="seg" hint-placeholder-count="2">
+              <span style="display:inline-block;vertical-align:bottom;">
+                <span style="{{ chordStyle }}">{{ seg.ch }}{{ seg.box }}</span>
+                <span style="font-family:'Cormorant Garamond',serif;font-size:27px;line-height:1.35;color:#2f2419;white-space:pre-wrap;">{{ seg.tx }}</span>
+              </span>
+            </sc-for>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </sc-for>
+  </div>
+
+  <div style="margin-top:32px;margin-bottom:56px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;">
+    <a href="{{ printHref }}" target="_blank" rel="noopener" style="flex:0 0 auto;background:#fbf6ec;border:1px solid #d5c1a0;border-radius:10px;padding:8px 14px 6px;text-align:center;text-decoration:none;color:#5c4b38;font-family:'EB Garamond',serif;box-shadow:0 3px 0 #c9b48f, 0 5px 8px rgba(47,36,25,.12);transition:all 120ms;" style-hover="filter:brightness(1.02);" style-active="transform:translateY(3px);box-shadow:inset 0 3px 6px rgba(47,36,25,.3);">
+      <span style="display:block;font-size:22px;line-height:1.2;">🖨️</span>
+      <span style="display:block;font-size:13px;color:#5c4b38;margin-top:1px;">Print</span>
+    </a>
+    <div style="flex:1 1 320px;max-width:520px;background:#fbf6ec;border:1px solid #e4d7c0;border-radius:8px;padding:14px 18px;">
+      <p style="font-size:16px;color:#5c4b38;">Want to hear this one recorded? <a href="{{ sponsorHref }}">Sponsor the recording ♡</a></p>
+    </div>
+  </div>
+</main>
+
+<footer style="background:#efe4d0;border-top:1px solid #d5c1a0;padding:56px 24px 64px;">
+  <div style="max-width:820px;margin:0 auto;text-align:center;">
+    <p style="font-size:17px;color:#5c4b38;font-style:italic;">This chant was made with {{ names }}, in a room. If you'd like one of your own, <a href="https://agapicchants.com" target="_blank" rel="noopener" style="font-style:normal;">Make a chant →</a></p>
+    <p style="margin-top:14px;font-size:16px;color:#6f5f4a;"><a href="index.html">← All chants</a> · Free to sing &amp; share</p>
+    <p style="margin-top:10px;font-size:14px;color:#8d7c63;">Part of the <a href="https://agapicchants.com" target="_blank" rel="noopener">Agapic Chants</a> project by <a href="https://nathanvanderpool.com" target="_blank" rel="noopener">Nathan Vanderpool</a>.</p>
+    <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener" style="display:inline-block;margin-top:12px;"><img src="assets/cc-by-nc.svg" alt="CC BY-NC 4.0" style="height:28px;display:block;opacity:.85;" /></a>
+  </div>
+  <div style="max-width:820px;margin:0 auto;text-align:center;border-top:1px solid #d5c1a0;padding-top:22px;margin-top:26px;">
+    <div style="font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#96754c;">Get in touch</div>
+    <div style="margin-top:10px;display:flex;gap:8px 22px;flex-wrap:wrap;justify-content:center;font-size:16px;color:#6f5f4a;">
+      <a href="mailto:nathanvanderpoolphd@gmail.com">nathanvanderpoolphd@gmail.com</a>
+      <a href="https://wa.me/4917654622093" target="_blank" rel="noopener">WhatsApp · 0176 54622093</a>
+      <a href="https://t.me/NathanVP" target="_blank" rel="noopener">Telegram · @NathanVP</a>
+    </div>
+  </div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+/* ── THE CHANT ─────────────────────────────────────────────────────────────
+   Edit only this block. Chords are written as degrees of the key so the key
+   stepper can move them: I, ii, iii, IV, V, vi, bVII … (see DEG below).
+   LYRICS: stanzas → lines → [chord, text]. Put the chord on the syllable
+   where it changes; use '' for no change. */
+const CHANT = {
+  "slug": "du-wirst-geliebt",
+  "title": "Du wirst geliebt",
+  "names": "Samuel and Markus",
+  "key": 0,
+  "minor": false,
+  "instruction": "",
+  "lyrics": [
+    [
+      [
+        [
+          "",
+          "Du wirst ge"
+        ],
+        [
+          "I",
+          "liebt"
+        ]
+      ],
+      [
+        [
+          "",
+          "Du wirst ge"
+        ],
+        [
+          "V",
+          "schätzt"
+        ]
+      ],
+      [
+        [
+          "vi",
+          "  "
+        ],
+        [
+          "",
+          "Du darfst weiter so "
+        ],
+        [
+          "IV",
+          "sein"
+        ]
+      ]
+    ]
+  ]
+};
+/* ───────────────────────────────────────────────────────────────────────── */
+class Component extends DCLogic {
+  state = { instrument: null, key: CHANT.key, playOpt: null, keyNote: '', capoOn: false, capo: 0, showMinis: false, showShapes: false, narrow: false };
+  get C() {
+    if (this._C) return this._C;
+    const NOTES = ['C','D♭','D','E♭','E','F','F♯','G','A♭','A','B♭','B'];
+    // degree → [semitones above the key, quality]; quality '' = major, 'm' = minor
+    const DEG = { I: [0,''], ii: [2,'m'], iii: [4,'m'], IV: [5,''], V: [7,''], vi: [9,'m'], bVII: [10,''], bVI: [8,''], bIII: [3,''], II: [2,''], III: [4,''], iv: [5,'m'], v: [7,'m'], i: [0,'m'] };
+    const GUITAR = {
+      '0': [-1,3,2,0,1,0], '0m': [-1,3,5,5,4,3], '1': [-1,4,6,6,6,4], '1m': [-1,4,6,6,5,4],
+      '2': [-1,-1,0,2,3,2], '2m': [-1,-1,0,2,3,1], '3': [-1,6,8,8,8,6], '3m': [-1,6,8,8,7,6],
+      '4': [0,2,2,1,0,0], '4m': [0,2,2,0,0,0], '5': [1,3,3,2,1,1], '5m': [1,3,3,1,1,1],
+      '6': [2,4,4,3,2,2], '6m': [2,4,4,2,2,2], '7': [3,2,0,0,0,3], '7m': [3,5,5,3,3,3],
+      '8': [4,6,6,5,4,4], '8m': [4,6,6,4,4,4], '9': [-1,0,2,2,2,0], '9m': [-1,0,2,2,1,0],
+      '10': [-1,1,3,3,3,1], '10m': [-1,1,3,3,2,1], '11': [-1,2,4,4,4,2], '11m': [-1,2,4,4,3,2]
+    };
+    const UKE = {
+      '0': [0,0,0,3], '0m': [0,3,3,3], '1': [1,1,1,4], '1m': [1,4,4,4], '2': [2,2,2,0], '2m': [2,2,1,0],
+      '3': [0,3,3,1], '3m': [3,3,2,1], '4': [4,4,4,2], '4m': [0,4,3,2], '5': [2,0,1,0], '5m': [1,0,1,3],
+      '6': [3,1,2,1], '6m': [2,1,2,0], '7': [0,2,3,2], '7m': [0,2,3,1], '8': [5,3,4,3], '8m': [1,3,4,2],
+      '9': [2,1,0,0], '9m': [2,0,0,0], '10': [3,2,1,1], '10m': [3,1,1,1], '11': [4,3,2,2], '11m': [4,2,2,2]
+    };
+    // chords a beginner can play without barre (open shapes / white keys)
+    const EASY = {
+      guitar: new Set(['0','2','4','7','9','2m','4m','9m']),
+      ukulele: new Set(['0','5','7','9','2','9m','2m','4m']),
+      piano: new Set(['0','5','7','2m','4m','9m'])
+    };
+    // guitar shapes for slash chords with the 3rd in the bass; others fall back to the plain chord
+    const SLASH = { '0/4': [0,3,2,0,1,0], '7/11': [-1,2,0,0,0,3], '2/6': [2,-1,0,2,3,2], '5/9': [-1,0,3,2,1,1], '10/2': [-1,-1,0,3,3,1] };
+    const SYMS = [];
+    CHANT.lyrics.forEach(st => st.forEach(ln => ln.forEach(([s]) => { if (s && !SYMS.includes(s)) SYMS.push(s); })));
+    this._C = { NOTES, DEG, GUITAR, UKE, EASY, SYMS, SLASH };
+    return this._C;
+  }
+  capoShift() { return (this.state.capoOn && this.state.instrument === 'guitar') ? (this.state.capo || 0) : 0; }
+  // a chord symbol is a degree ("IV") or a degree over a bass ("bVII/2" = bass 2 semitones above the key)
+  parts(sym) { const [d, b] = sym.split('/'); const [o,q] = this.C.DEG[d]; return { o, q, b: b === undefined ? null : +b }; }
+  pc(n) { return ((n % 12) + 12) % 12; }
+  keyOf(sym, key, shift) { const p = this.parts(sym); return String(this.pc(key + p.o - shift)) + p.q; }
+  nameAt(sym, key, shift) { const p = this.parts(sym), N = this.C.NOTES; return N[this.pc(key + p.o - shift)] + p.q + (p.b === null ? '' : '/' + N[this.pc(key + p.b - shift)]); }
+  chordName(sym) { return this.nameAt(sym, this.state.key, this.capoShift()); }
+  chordKey(sym) { return this.keyOf(sym, this.state.key, this.capoShift()); }
+  easyCount(ins, key, shift) { const E = this.C.EASY[ins]; return this.C.SYMS.filter(s => E.has(this.keyOf(s, key, shift))).length; }
+  // the key with the most easy chords, nearest the chant's own key, for "I'm a total beginner"
+  beginnerKey(ins) {
+    const k0 = CHANT.key; let best = k0, bestN = -1;
+    for (const d of [0,-1,1,-2,2,-3,3,-4,4,-5,5,6]) { const k = this.pc(k0 + d), n = this.easyCount(ins, k, 0); if (n > bestN) { best = k; bestN = n; } }
+    return best;
+  }
+  // a capo (fret 1-4) only when it gives clearly easier shapes than playing open
+  capoFor(key) { let best = 0, bestN = this.easyCount('guitar', key, 0); for (let c = 1; c <= 4; c++) { const n = this.easyCount('guitar', key, c); if (n > bestN) { best = c; bestN = n; } } return best; }
+  fretEl(frets, mini) {
+    const h = React.createElement, n = frets.length, s = mini ? 0.58 : 1;
+    const pos = frets.filter(f => f > 0), mx = pos.length ? Math.max(...pos) : 0;
+    const base = mx > 4 ? Math.min(...pos) : 1;
+    const sx = i => (18 + i * (54 / (n - 1))) * s, top = 26 * s, rowH = 17 * s;
+    const kids = [];
+    for (let i = 0; i < n; i++) kids.push(h('line', { key: 's'+i, x1: sx(i), y1: top, x2: sx(i), y2: top + 4*rowH, stroke: '#5c4b38', strokeWidth: 1 }));
+    for (let r = 0; r <= 4; r++) kids.push(h('line', { key: 'f'+r, x1: sx(0), y1: top + r*rowH, x2: sx(n-1), y2: top + r*rowH, stroke: '#5c4b38', strokeWidth: r === 0 && base === 1 ? 4 * s : 1 }));
+    if (base > 1) kids.push(h('text', { key: 'b', x: 2 * s, y: top + 13 * s, fontSize: Math.max(8, 11 * s), fill: '#6f5f4a', fontFamily: 'EB Garamond, serif' }, base + 'fr'));
+    frets.forEach((f, i) => {
+      if (f === -1) kids.push(h('text', { key: 'x'+i, x: sx(i), y: 18 * s, fontSize: Math.max(8, 12 * s), fill: '#6f5f4a', textAnchor: 'middle' }, '×'));
+      else if (f === 0) kids.push(h('circle', { key: 'o'+i, cx: sx(i), cy: 14 * s, r: 3.4 * s + (mini ? 0.6 : 0), fill: 'none', stroke: '#6f5f4a', strokeWidth: 1.2 }));
+      else kids.push(h('circle', { key: 'd'+i, cx: sx(i), cy: top + (f - base + 0.5) * rowH, r: 5.4 * s + (mini ? 0.6 : 0), fill: '#2f2419' }));
+    });
+    return h('svg', { width: 90 * s, height: 102 * s, viewBox: '0 0 ' + (90 * s) + ' ' + (102 * s) }, kids);
+  }
+  ukeIcon() {
+    const h = React.createElement;
+    return h('svg', { width: 30, height: 30, viewBox: '0 0 30 30' },
+      h('line', { x1: 14, y1: 16, x2: 25, y2: 5, stroke: '#8a4d26', strokeWidth: 4.5, strokeLinecap: 'round' }),
+      h('rect', { x: 22.5, y: 1.5, width: 6, height: 6, rx: 1.5, fill: '#6f3d1e', transform: 'rotate(45 25.5 4.5)' }),
+      h('circle', { cx: 10.5, cy: 19.5, r: 8.5, fill: '#b06a3b' }),
+      h('circle', { cx: 12.5, cy: 17.5, r: 2.6, fill: '#f6efe1' }),
+      h('line', { x1: 6, y1: 24, x2: 16, y2: 14, stroke: '#f0d9b8', strokeWidth: 1 }));
+  }
+  pianoEl(sym, mini) {
+    const h = React.createElement, { o, q } = this.parts(sym);
+    const root = (this.state.key + o) % 12;
+    const tones = new Set([root, (root + (q ? 3 : 4)) % 12, (root + 7) % 12]);
+    const W = [0,2,4,5,7,9,11], kids = [];
+    for (let i = 0; i < 14; i++) {
+      const pc = W[i % 7];
+      kids.push(h('rect', { key: 'w'+i, x: i*13, y: 0, width: 13, height: 58, fill: tones.has(pc) ? '#cf6038' : '#fbf6ec', stroke: '#5c4b38', strokeWidth: 0.8 }));
+    }
+    for (let i = 0; i < 14; i++) {
+      const pc = W[i % 7]; if (![0,2,5,7,9].includes(pc)) continue;
+      const bpc = (pc + 1) % 12;
+      kids.push(h('rect', { key: 'b'+i, x: i*13 + 8.5, y: 0, width: 9, height: 34, fill: tones.has(bpc) ? '#cf6038' : '#2f2419' }));
+    }
+    const psc = mini ? 0.7 : 1;
+    return h('svg', { width: 182 * psc, height: 60 * psc, viewBox: '0 0 182 60' }, kids);
+  }
+  shapeFor(ins, sym, key, shift) {
+    const p = this.parts(sym);
+    if (ins === 'guitar' && p.b !== null) { const sl = this.C.SLASH[this.pc(key + p.o - shift) + '/' + this.pc(key + p.b - shift)]; if (sl) return sl; }
+    return (ins === 'ukulele' ? this.C.UKE : this.C.GUITAR)[this.keyOf(sym, key, shift)];
+  }
+  diagramEl(sym, mini) {
+    const ins = this.state.instrument;
+    if (ins === 'piano') return this.pianoEl(sym, mini);
+    const f = this.shapeFor(ins, sym, this.state.key, this.capoShift());
+    return f ? this.fretEl(f, mini) : null;
+  }
+  componentDidMount() {
+    if (this._mounted) return; this._mounted = true;
+    try {
+      const raw = localStorage.getItem('chantbook:setup');
+      if (raw) {
+        const s = JSON.parse(raw), next = {};
+        if (['mic','guitar','ukulele','piano'].includes(s.instrument)) next.instrument = s.instrument;
+        if (typeof s.showMinis === 'boolean') next.showMinis = s.showMinis;
+        if (typeof s.showShapes === 'boolean') next.showShapes = s.showShapes;
+        if (Object.keys(next).length) this.setState(next);
+      }
+    } catch (e) {}
+    this._onResize = () => { const n = window.innerWidth < 680; if (n !== this.state.narrow) this.setState({ narrow: n }); };
+    this._onResize();
+    window.addEventListener('resize', this._onResize);
+  }
+  componentDidUpdate() {
+    const S = this.state;
+    let prev = {};
+    try { prev = JSON.parse(localStorage.getItem('chantbook:setup') || '{}') || {}; } catch (e) {}
+    const sig = JSON.stringify({ ...prev, instrument: S.instrument, showMinis: S.showMinis, showShapes: S.showShapes });
+    if (sig !== this._setupSig) { this._setupSig = sig; try { localStorage.setItem('chantbook:setup', sig); } catch (e) {} }
+  }
+  componentWillUnmount() { if (this._onResize) window.removeEventListener('resize', this._onResize); }
+  renderVals() {
+    const S = this.state, { NOTES, SYMS } = this.C;
+    const ins = S.instrument ?? 'mic';
+    const btn3d = on => ({ background: '#fbf6ec', border: '1px solid #d5c1a0', borderRadius: '10px', padding: '10px 22px 8px', cursor: 'pointer', textAlign: 'center', transition: 'all 120ms', boxShadow: on ? 'inset 0 3px 7px rgba(47,36,25,.3)' : '0 4px 0 #c9b48f, 0 6px 10px rgba(47,36,25,.12)', transform: on ? 'translateY(4px)' : 'none', fontFamily: "'EB Garamond', serif" });
+    const btn = on => ({ background: on ? '#cf6038' : 'transparent', color: on ? '#fbf6ec' : '#4a3b2b', border: '1px solid ' + (on ? '#cf6038' : '#c9b48f'), borderRadius: '8px', boxShadow: on ? 'inset 0 -2px 0 rgba(0,0,0,.18)' : '0 2px 0 #d5c1a0, 0 3px 6px rgba(47,36,25,.12)', padding: '9px 20px', fontSize: '17px', cursor: 'pointer', transition: 'background 180ms', fontFamily: "'EB Garamond', serif" });
+    const optBtn = on => ({ ...btn3d(on), flex: '1 1 240px', maxWidth: '340px', textAlign: 'left', padding: '16px 20px 14px' });
+    const chordsOn = ins !== 'mic';
+    const km = CHANT.minor ? 'm' : '';
+    const home = NOTES[CHANT.key] + km;
+    const names = (k, shift) => SYMS.map(s => this.nameAt(s, k, shift || 0)).join(' · ');
+    let playCards = [], playDetail = '';
+    if (ins !== 'mic') {
+      const bk = this.beginnerKey(ins);
+      const capo = ins === 'guitar' ? this.capoFor(CHANT.key) : null;
+      const beginnerBody = ins === 'piano' ? 'One press puts the chant where the chords are easy on the keys.' : 'One press sets everything up: easy open shapes, no capo, no tuning.';
+      playCards = [
+        { title: 'I’m a total beginner', body: beginnerBody, style: optBtn(S.playOpt === 'beginner'), pick: () => this.setState({ playOpt: 'beginner', key: bk, keyNote: '', showShapes: true, capoOn: false, capo: 0 }) },
+        { title: 'Play it in my key', body: 'The key I sing it in on tour (' + home + ').', style: optBtn(S.playOpt === 'home'), pick: () => this.setState({ playOpt: 'home', key: CHANT.key, keyNote: '', showShapes: true, capoOn: !!capo, capo: capo || 0 }) }
+      ];
+      if (S.playOpt === 'beginner') playDetail = 'You’re set: playing in ' + NOTES[bk] + ' with ' + names(bk) + '. The shapes are below.';
+      if (S.playOpt === 'home') playDetail = (ins === 'guitar' && capo) ? 'Put a capo on fret ' + capo + ' and play these shapes: ' + names(CHANT.key, capo) + '. They sound in ' + home + '.' : 'Playing in ' + home + ' with ' + names(CHANT.key) + '.';
+    }
+    const minisOn = S.showMinis && ins !== 'mic';
+    const stripMode = minisOn && S.narrow;
+    const subj = encodeURIComponent('Sponsoring a recording: ' + CHANT.title);
+    return {
+      title: CHANT.title, names: CHANT.names,
+      instruction: CHANT.instruction || '', hasInstruction: !!CHANT.instruction,
+      sponsorHref: 'mailto:nathanvanderpoolphd@gmail.com?subject=' + subj,
+      printHref: CHANT.slug + '-print.html?ins=' + ins + '&key=' + S.key + (minisOn ? '&boxes=1' : '') + (S.capoOn && ins === 'guitar' && S.capo > 0 ? '&capo=' + S.capo : ''),
+      showTools: ins !== 'mic',
+      instruments: [['mic','🎤','Sing'],['guitar','🎸','Guitar'],['ukulele',null,'Ukulele'],['piano','🎹','Piano']].map(([id, icon, label]) => ({ icon: icon ?? this.ukeIcon(), label, style: btn3d(ins === id), pick: () => this.setState({ instrument: id, playOpt: null, keyNote: '', showMinis: false, capoOn: false, capo: 0, key: CHANT.key }) })),
+      playCards, playDetail,
+      toggleMinis: () => this.setState({ showMinis: !S.showMinis }),
+      showCapoTool: ins === 'guitar',
+      toggleCapo: () => this.setState({ capoOn: !S.capoOn }),
+      capoBtnStyle: { ...btn(S.capoOn), height: '48px', padding: '0 20px' },
+      keyOrder: ins === 'piano' ? 1 : 2,
+      boxesOrder: ins === 'piano' ? 2 : 1,
+      capoFret: String(S.capo),
+      capoOpacity: S.capoOn ? '1' : '0.45',
+      capoDown: () => this.setState({ capoOn: true, capo: Math.max(0, S.capo - 1) }),
+      capoUp: () => this.setState({ capoOn: true, capo: Math.min(11, S.capo + 1) }),
+      capoInput: e => { const v = parseInt(e.target.value, 10); this.setState({ capoOn: true, capo: isNaN(v) ? 0 : Math.max(0, Math.min(11, v)) }); },
+      miniBtnStyle: { ...btn(S.showMinis), height: '48px', padding: '0 20px' },
+      keyNote: (S.capoOn && ins === 'guitar' && S.capo > 0) ? ('Capo on fret ' + S.capo + ': the shapes below sound in ' + NOTES[S.key] + km) : (S.key === CHANT.key ? 'the key I sing it in' : S.keyNote),
+      keyName: NOTES[S.key] + km,
+      keyDown: () => this.setState({ key: (S.key + 11) % 12, keyNote: '', playOpt: null }),
+      keyUp: () => this.setState({ key: (S.key + 1) % 12, keyNote: '', playOpt: null }),
+      showBoxes: S.showShapes && ins !== 'mic',
+      shapesBtnAction: () => this.setState({ showShapes: !S.showShapes }),
+      shapesBtnStyle: (on => ({ background: '#fbf6ec', border: '1px solid ' + (on ? '#cf6038' : '#c9b48f'), borderRadius: '8px', boxShadow: on ? 'inset 0 -3px 0 #cf6038' : '0 2px 0 #d5c1a0, 0 3px 6px rgba(47,36,25,.12)', height: '48px', padding: '0 18px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden', cursor: 'pointer', transition: 'border-color 180ms, box-shadow 180ms' }))(S.showShapes),
+      shapesIcon: ins === 'mic' || !SYMS.length ? null : this.diagramEl(SYMS[0], true),
+      boxes: SYMS.map(sym => ({ name: this.chordName(sym), el: this.diagramEl(sym, false) })),
+      chordStyle: chordsOn ? ((minisOn && !stripMode)
+        ? { display: 'flex', flexDirection: 'column', alignItems: 'stretch', textAlign: 'center', width: 'max-content', gap: '3px', minHeight: '86px', paddingRight: '8px', justifyContent: 'flex-end', fontSize: '17px', fontWeight: 700, color: '#cf6038', letterSpacing: '.04em', fontFamily: "'EB Garamond', serif", lineHeight: 1 }
+        : { display: 'flex', alignItems: 'center', gap: '6px', minHeight: '30px', paddingRight: '10px', fontSize: '24px', fontWeight: 700, color: '#cf6038', letterSpacing: '.02em', fontFamily: "'EB Garamond', serif", lineHeight: 1 }) : { display: 'none' },
+      lyricStanzas: CHANT.lyrics.map(stz => stz.map(line => ({
+        segs: line.map(([sym, tx]) => ({ ch: (chordsOn && sym && !stripMode) ? this.chordName(sym) : '', box: (minisOn && !stripMode && sym) ? this.diagramEl(sym, true) : null, tx: (!chordsOn || stripMode) && !tx.trim() ? '' : tx })),
+        chords: stripMode ? line.filter(seg => seg[0]).map(seg => ({ ch: this.chordName(seg[0]), box: this.diagramEl(seg[0], true) })) : [],
+        showStrip: stripMode && line.some(seg => seg[0])
+      })))
+    };
+  }
+}
+</script>
+</body>
+</html>
