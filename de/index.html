@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<!--HREFLANG-->
+<link rel="alternate" hreflang="en" href="https://chantbook.org/">
+<link rel="alternate" hreflang="de" href="https://chantbook.org/de/">
+<!--/HREFLANG-->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="../support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400;1,500&amp;family=EB+Garamond:ital,wght@0,400;0,500;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#f6efe1;color:#4a3b2b;font-family:'EB Garamond',serif;font-size:18px;line-height:1.6;}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;opacity:.05;z-index:60;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");}
+a{color:#cf6038;text-decoration:none;}a:hover{color:#a8451f;}
+p,h1,h2,h3{text-wrap:pretty;margin:0;}
+summary::-webkit-details-marker{display:none;}
+</style>
+</helmet>
+<div style="min-height:100vh;display:flex;flex-direction:column;">
+<header style="text-align:center;padding:64px 24px 8px;">
+  <img src="../assets/agapic-logo.jpg" alt="Agapic Chants" style="width:140px;height:140px;object-fit:cover;border-radius:50%;display:block;margin:0 auto 20px;">
+  <div><!--LANG--><nav aria-label="Sprache" style="font-size:16px;letter-spacing:.04em;color:#6f5f4a;display:inline-flex;gap:8px;align-items:center;"><span aria-current="page" style="color:#2f2419;font-weight:500;">Deutsch</span><span aria-hidden="true">·</span><a href="/" hreflang="en" lang="en">English</a></nav><!--/LANG--></div>
+  <h1 style="font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(38px,4.4vw,58px);line-height:1.12;color:#2f2419;margin-top:10px;">Chantbook</h1>
+</header>
+<main style="max-width:820px;margin:0 auto;width:100%;padding:24px 24px 72px;box-sizing:border-box;flex:1;">
+  <p style="max-width:640px;margin:0 auto;text-align:center;color:#4a3b2b;">Das Chantbook gehört zum Projekt <a href="https://agapicchants.com/de/" target="_blank" rel="noopener">Agapic Chants</a> von <a href="https://nathanvanderpool.com" target="_blank" rel="noopener">Nathan Vanderpool</a>.</p>
+  <p style="margin:6px auto 0;text-align:center;font-size:16px;color:#6f5f4a;">Sing die Chants gemeinsam mit uns. <a href="https://agapicchants.com/termine/" target="_blank" rel="noopener">Termine →</a></p>
+  <div style="margin-top:48px;">
+    <div style="display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;padding-bottom:14px;">
+      <span style="font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:#7d6a51;">Die Chants</span>
+      <a href="how-to-use.html" style="margin-left:auto;font-size:16px;">So benutzt du das Chantbook →</a>
+    </div>
+    <sc-for list="{{ chants }}" as="c" hint-placeholder-count="3">
+      <a href="{{ c.href }}" style="display:flex;align-items:center;gap:18px;padding:16px 4px;border-top:1px solid #e4d7c0;color:inherit;" style-hover="background:#fbf6ec;">
+        <img src="{{ c.art }}" alt="" style="flex:0 0 auto;width:64px;height:64px;object-fit:cover;border-radius:4px;box-shadow:0 2px 6px rgba(47,36,25,.18);" />
+        <span style="display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;">
+          <span style="font-family:'Cormorant Garamond',serif;font-size:29px;color:#2f2419;">{{ c.title }}</span>
+          <span style="font-style:italic;color:#7f6d55;font-size:17px;">mit {{ c.names }}</span>
+        </span>
+        <span style="margin-left:auto;color:#cf6038;font-size:20px;">→</span>
+      </a>
+    </sc-for>
+    <div style="border-top:1px solid #e4d7c0;"></div>
+    <p style="margin-top:14px;font-size:15px;color:#8d7c63;font-style:italic;">Albumcover mit <a href="https://www.instagram.com/roevardotter__/" target="_blank" rel="noopener">Ronja Polzin</a>.</p>
+  </div>
+
+  <div style="margin-top:48px;display:flex;flex-direction:column;align-items:center;gap:8px;">
+    <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener"><img src="../assets/cc-by-nc.svg" alt="CC BY-NC" style="height:34px;display:block;"></a>
+    <p style="font-size:16px;color:#6f5f4a;">Du darfst die Chants frei verwenden, unter der <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">Lizenz CC BY-NC 4.0</a>.</p>
+  </div>
+
+  <div style="margin-top:64px;background:#fbf6ec;border:1px solid #e4d7c0;border-radius:8px;padding:18px 22px;max-width:560px;">
+    <p style="font-size:16px;color:#5c4b38;">Bis ein Chant aufgenommen ist, braucht es ein Arrangement, Proben, Zeit im Studio, Mix und Mastering. <a href="donate.html">Hilf mit, dass diese hier aufgenommen werden ♡</a></p>
+  </div>
+
+  <div style="margin-top:64px;">
+    <div style="font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:#7d6a51;">Weitere Agapic Chants</div>
+    <p style="color:#6f5f4a;font-size:17px;margin-top:8px;max-width:560px;">Mit Menschen entstanden und gesungen, aber noch nicht aufgenommen.</p>
+    <div style="margin-top:18px;display:flex;flex-direction:column;gap:10px;">
+      <sc-for list="{{ unrecordedLinked }}" as="c" hint-placeholder-count="3">
+        <a href="{{ c.href }}" style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;color:inherit;">
+          <span style="font-family:'Cormorant Garamond',serif;font-size:23px;color:#4a3b2b;">{{ c.title }}</span>
+          <span style="font-style:italic;color:#8d7c63;font-size:16px;">mit {{ c.names }}</span>
+          <span style="font-size:15px;color:#cf6038;">Text und Akkorde →</span>
+        </a>
+      </sc-for>
+      <sc-for list="{{ unrecordedPlain }}" as="c" hint-placeholder-count="4">
+        <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;">
+          <span style="font-family:'Cormorant Garamond',serif;font-size:23px;color:#4a3b2b;">{{ c.title }}</span>
+          <span style="font-style:italic;color:#8d7c63;font-size:16px;">mit {{ c.names }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="margin-top:48px;">
+    <div style="font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:#7d6a51;">Chants aus der deutschen Mystik</div>
+    <p style="color:#6f5f4a;font-size:17px;margin-top:8px;max-width:560px;">Alte Texte, aus dem Mittelhochdeutschen übertragen und als Chants vertont.</p>
+    <div style="margin-top:18px;display:flex;flex-direction:column;gap:10px;">
+      <sc-for list="{{ mystics }}" as="c" hint-placeholder-count="4">
+        <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;">
+          <span style="font-family:'Cormorant Garamond',serif;font-size:23px;color:#4a3b2b;">{{ c.title }}</span>
+          <span style="font-style:italic;color:#8d7c63;font-size:16px;">{{ c.names }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <p style="margin-top:56px;text-align:center;font-size:16px;color:#6f5f4a;">Frei zum Singen und Teilen · <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a> · Mehr über die Chants und wie sie entstehen: <a href="https://agapicchants.com/de/" target="_blank" rel="noopener">agapicchants.com →</a></p>
+</main>
+<footer style="background:#efe4d0;padding:64px 24px;">
+  <div style="max-width:1000px;margin:0 auto;text-align:center;">
+    <p style="font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(30px,3.6vw,48px);line-height:1.2;color:#2f2419;">Auch durch die Dunkelheit hindurch können wir einander singen hören.</p>
+    <p style="margin-top:32px;font-size:17px;color:#5c4b38;">Diese Chants sind im Zusammensein mit Menschen entstanden. <a href="https://agapicchants.com/de/" target="_blank" rel="noopener">agapicchants.com →</a></p>
+    <p style="margin-top:10px;font-size:16px;color:#6f5f4a;">Die Chants sind kostenlos. <a href="donate.html">Mit deiner Unterstützung entstehen weitere ♡</a></p>
+    <p style="margin-top:10px;font-size:16px;color:#6f5f4a;">Frei zum Singen und Teilen</p>
+    <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener" style="display:inline-block;margin-top:12px;"><img src="../assets/cc-by-nc.svg" alt="CC BY-NC 4.0" style="height:28px;display:block;opacity:.85;" /></a>
+  </div>
+  <div style="max-width:820px;margin:0 auto;text-align:center;border-top:1px solid #e4d7c0;padding-top:22px;margin-top:26px;">
+    <div style="font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#96754c;">Kontakt</div>
+    <div style="margin-top:10px;display:flex;gap:8px 22px;flex-wrap:wrap;justify-content:center;font-size:16px;color:#6f5f4a;">
+      <a href="mailto:nathanvanderpoolphd@gmail.com">nathanvanderpoolphd@gmail.com</a>
+      <a href="https://wa.me/4917654622093" target="_blank" rel="noopener">WhatsApp · 0176 54622093</a>
+      <a href="https://t.me/NathanVP" target="_blank" rel="noopener">Telegram · @NathanVP</a>
+    </div>
+  </div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;showInProgress&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      showInProgress: this.props.showInProgress ?? true,
+      chants: [
+        { title: "Sanctuary", names: "Anne und Jake", note: "", href: "sanctuary.html", art: "../assets/art-sanctuary.jpg" },
+        { title: "There Is the Body", names: "Gabriel", note: "", href: "there-is-the-body.html", art: "../assets/art-there-is-the-body.jpg" },
+        { title: "There Is Love, You Are Loved", names: "Caro und Vivian", note: "", href: "there-is-love.html", art: "../assets/art-there-is-love.jpg" },
+        { title: "Be Just the Way You Are", names: "Jim", note: "", href: "be-just-the-way-you-are.html", art: "../assets/art-be-just.jpg" }
+      ],
+      unrecordedLinked: [
+        { title: "Come On Into My Heart", names: "Wissam", href: "come-on-into-my-heart.html" },
+        { title: "Du wirst geliebt", names: "Samuel und Markus", href: "du-wirst-geliebt.html" },
+        { title: "I Will Decide", names: "Carrie", href: "i-will-decide.html" }
+      ],
+      unrecordedPlain: [
+        { title: "Lines of Pain and Beauty", names: "Mikael" },
+        { title: "Trust In Life", names: "Florencia" },
+        { title: "Do Nothing", names: "James" },
+        { title: "Everything I Need (is in my body)", names: "Monica" }
+      ],
+      mystics: [
+        { title: "Fish Don't Drown", names: "Mechthild von Magdeburg" },
+        { title: "Ohne warum", names: "Meister Eckhart" },
+        { title: "Je tiefer ich sinke", names: "Mechthild von Magdeburg" },
+        { title: "Nur unsere Hände", names: "Dorothee Sölle" }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

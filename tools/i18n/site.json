@@ -1,0 +1,103 @@
+{
+  "site": "https://chantbook.org",
+  "pages": [
+    {
+      "src": "be-just-the-way-you-are-print.html",
+      "out": "de/be-just-the-way-you-are-print.html"
+    },
+    {
+      "src": "be-just-the-way-you-are.html",
+      "out": "de/be-just-the-way-you-are.html"
+    },
+    {
+      "src": "come-on-into-my-heart-print.html",
+      "out": "de/come-on-into-my-heart-print.html"
+    },
+    {
+      "src": "come-on-into-my-heart.html",
+      "out": "de/come-on-into-my-heart.html"
+    },
+    {
+      "src": "donate.html",
+      "out": "de/donate.html"
+    },
+    {
+      "src": "du-wirst-geliebt-print.html",
+      "out": "de/du-wirst-geliebt-print.html"
+    },
+    {
+      "src": "du-wirst-geliebt.html",
+      "out": "de/du-wirst-geliebt.html"
+    },
+    {
+      "src": "how-to-use.html",
+      "out": "de/how-to-use.html"
+    },
+    {
+      "src": "i-will-decide-print.html",
+      "out": "de/i-will-decide-print.html"
+    },
+    {
+      "src": "i-will-decide.html",
+      "out": "de/i-will-decide.html"
+    },
+    {
+      "src": "index.html",
+      "out": "de/index.html"
+    },
+    {
+      "src": "sanctuary-print.html",
+      "out": "de/sanctuary-print.html"
+    },
+    {
+      "src": "sanctuary.html",
+      "out": "de/sanctuary.html"
+    },
+    {
+      "src": "there-is-love-print.html",
+      "out": "de/there-is-love-print.html"
+    },
+    {
+      "src": "there-is-love.html",
+      "out": "de/there-is-love.html"
+    },
+    {
+      "src": "there-is-the-body-print.html",
+      "out": "de/there-is-the-body-print.html"
+    },
+    {
+      "src": "there-is-the-body.html",
+      "out": "de/there-is-the-body.html"
+    },
+    {
+      "src": "youre-amazing-print.html",
+      "out": "de/youre-amazing-print.html"
+    },
+    {
+      "src": "youre-amazing.html",
+      "out": "de/youre-amazing.html"
+    }
+  ],
+  "links": {
+    "de": [
+      [
+        "https://agapicchants.com",
+        "https://agapicchants.com/de/"
+      ],
+      [
+        "https://agapicchants.com/tour/",
+        "https://agapicchants.com/termine/"
+      ]
+    ]
+  },
+  "paths": [
+    [
+      "([\"'`(])(?:\\./)?(assets|audio)/",
+      "\\1../\\2/"
+    ],
+    [
+      "src=\"(?:\\./)?([a-z-]+\\.js)\"",
+      "src=\"../\\1\""
+    ]
+  ]
+}
