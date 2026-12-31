@@ -124,7 +124,7 @@ class Component extends DCLogic {
     const ins = params.get('ins') || 'guitar';
     const isVoice = ins === 'mic' || ins === 'voice';
     const capoQ = parseInt(params.get('capo') || '0', 10);
-    const capo = (ins === 'guitar' && !isNaN(capoQ)) ? Math.max(0, Math.min(11, capoQ)) : 0;
+    const capo = (ins === 'guitar' && !isNaN(capoQ)) ? Math.max(-5, Math.min(11, capoQ)) : 0;
     const sKey = ((key - capo) % 12 + 12) % 12;
     const isPiano = ins === 'piano';
     const isUke = ins === 'ukulele';
@@ -150,7 +150,7 @@ class Component extends DCLogic {
         : { display: 'flex', alignItems: 'center', gap: '4px', paddingRight: '8px', minHeight: '21px', fontSize: '16px', fontWeight: 600, color: '#a8451f', lineHeight: 1 },
       stanzas: L.map(st => st.map(ln => ln.map(([sym, tx]) => ({ ch: (sym && !isVoice) ? name(sym) : '', box: !isVoice && boxesOn && sym ? dia(sym, true) : null, tx })))),
       boxes: ORDER.map(sym => ({ name: name(sym), el: dia(sym, false) })),
-      shapeNote: isVoice ? '' : capo > 0 ? 'Kapo auf Bund ' + capo + ' – diese Griffe klingen in ' + NOTES[key] : isPiano ? 'Klaviergriffe für die Tonart ' + NOTES[key] : isUke ? 'Ukulelengriffe für die Tonart ' + NOTES[key] : (key === 10 ? 'Gitarrengriffe in B♭ wie auf der Aufnahme, oder Kapo auf Bund 3 und G-Griffe (G · C · Em · G/D · D)' : 'Gitarrengriffe für die Tonart ' + NOTES[key])
+      shapeNote: isVoice ? '' : capo ? (capo > 0 ? 'Kapo auf Bund ' + capo : 'Um ' + -capo + (capo === -1 ? ' Halbton tiefer gestimmt' : ' Halbtöne tiefer gestimmt')) + ' – diese Griffe klingen in ' + NOTES[key] : isPiano ? 'Klaviergriffe für die Tonart ' + NOTES[key] : isUke ? 'Ukulelengriffe für die Tonart ' + NOTES[key] : (key === 10 ? 'Gitarrengriffe in B♭ wie auf der Aufnahme, oder Kapo auf Bund 3 und G-Griffe (G · C · Em · G/D · D)' : 'Gitarrengriffe für die Tonart ' + NOTES[key])
     };
   }
 }

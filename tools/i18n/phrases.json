@@ -139,7 +139,7 @@
    "This chant was made with Anne and Jake, in a room. If you'd like one of your own —": "Dieser Chant ist im Zusammensein mit Anne und Jake entstanden. Möchtest du auch einen?",
    "This chant was made with Caro and Vivian, in a room. If you'd like one of your own —": "Dieser Chant ist im Zusammensein mit Caro und Vivian entstanden. Möchtest du auch einen?",
    "This chant was made with Gabriel, in a room. If you'd like one of your own —": "Dieser Chant ist im Zusammensein mit Gabriel entstanden. Möchtest du auch einen?",
-   "This chant was made with Andreas. If you'd like one of your own —": "Dieser Chant ist mit Andreas entstanden. Möchtest du auch einen?",
+   "This chant was made with Andreas.": "Dieser Chant ist mit Andreas entstanden.",
    "Come On Into My Heart · print": "Come On Into My Heart · Druckversion",
    "Du wirst geliebt · print": "Du wirst geliebt · Druckversion",
    "I Will Decide · print": "I Will Decide · Druckversion",
@@ -149,9 +149,10 @@
    "with Sam": "mit Sam",
    "— with Sam": "– mit Sam",
    "This chant was made with Sam —": "Dieser Chant ist mit Sam entstanden ·",
-   "This chant was made with Sam. If you'd like one of your own —": "Dieser Chant ist mit Sam entstanden. Möchtest du auch einen?",
+   "This chant was made with Sam.": "Dieser Chant ist mit Sam entstanden.",
    "Trust Your Deepest Self · print": "Trust Your Deepest Self · Druckversion",
-   "Trust Your Deepest Self · with Sam": "Trust Your Deepest Self · mit Sam"
+   "Trust Your Deepest Self · with Sam": "Trust Your Deepest Self · mit Sam",
+   "tuned down": "tiefer gestimmt"
   }
  },
  "pages": {},
@@ -254,7 +255,11 @@
   "There’s only one black key in the whole chant.": "Im ganzen Chant brauchst du nur eine schwarze Taste.",
   "Playing in F as recorded. The keyboards below light up the notes.": "Du spielst in F, wie auf der Aufnahme. Unten siehst du die Töne auf der Tastatur.",
   "You’re in G with G · F9 · Em · C · Dm. The one black key is the E♭ in F9.": "Du spielst in G mit G · F9 · Em · C · Dm. Die einzige schwarze Taste ist das E♭ in F9.",
-  "Guitar shapes in F as recorded — or capo 3 and play D shapes (D · C9 · Bm · G · Am)": "Gitarrengriffe in F wie auf der Aufnahme, oder Kapo auf Bund 3 und D-Griffe (D · C9 · Bm · G · Am)"
+  "Guitar shapes in F as recorded — or capo 3 and play D shapes (D · C9 · Bm · G · Am)": "Gitarrengriffe in F wie auf der Aufnahme, oder Kapo auf Bund 3 und D-Griffe (D · C9 · Bm · G · Am)",
+  "Tuned down ": "Um ",
+  "The shapes below sound in ": "Die Griffe unten klingen in ",
+  " half step": " Halbton tiefer gestimmt",
+  " half steps": " Halbtöne tiefer gestimmt"
  },
  "keep": [
   "Agapic Chants",

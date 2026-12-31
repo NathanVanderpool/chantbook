@@ -120,7 +120,7 @@ class Component extends DCLogic {
     const ins = params.get('ins') || 'guitar';
     const isVoice = ins === 'mic' || ins === 'voice';
     const capoQ = parseInt(params.get('capo') || '0', 10);
-    const capo = (ins === 'guitar' && !isNaN(capoQ)) ? Math.max(0, Math.min(11, capoQ)) : 0;
+    const capo = (ins === 'guitar' && !isNaN(capoQ)) ? Math.max(-5, Math.min(11, capoQ)) : 0;
     const sKey = ((key - capo) % 12 + 12) % 12;
     const isPiano = ins === 'piano';
     const isUke = ins === 'ukulele';
@@ -142,7 +142,7 @@ class Component extends DCLogic {
         : { display: 'flex', alignItems: 'center', gap: '4px', minHeight: '21px', fontSize: '16px', fontWeight: 600, color: '#a8451f', lineHeight: 1 },
       stanzas: L.map(st => st.map(ln => ln.map(([sym, tx]) => ({ ch: (sym && !isVoice) ? name(sym) : '', box: !isVoice && boxesOn && sym ? dia(sym, true) : null, tx })))),
       boxes: ['I','IV'].map(sym => ({ name: name(sym), el: dia(sym, false) })),
-      shapeNote: isVoice ? '' : capo > 0 ? 'Capo on fret ' + capo + ' — these shapes sound in ' + NOTES[key] : isPiano ? 'Keyboard voicings for the key of ' + NOTES[key] : isUke ? 'Ukulele shapes for the key of ' + NOTES[key] : (key === 5 ? 'Guitar shapes in F as recorded — or capo 1 and play E shapes (E · A)' : 'Guitar shapes for the key of ' + NOTES[key])
+      shapeNote: isVoice ? '' : capo ? (capo > 0 ? 'Capo on fret ' + capo : 'Tuned down ' + -capo + (capo === -1 ? ' half step' : ' half steps')) + ' — these shapes sound in ' + NOTES[key] : isPiano ? 'Keyboard voicings for the key of ' + NOTES[key] : isUke ? 'Ukulele shapes for the key of ' + NOTES[key] : (key === 5 ? 'Guitar shapes in F as recorded — or capo 1 and play E shapes (E · A)' : 'Guitar shapes for the key of ' + NOTES[key])
     };
   }
 }
