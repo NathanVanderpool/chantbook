@@ -168,7 +168,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
               <sc-for list="{{ ln.segs }}" as="seg" hint-placeholder-count="2">
                 <span style="display:inline-block;vertical-align:bottom;">
                   <span style="{{ chordStyle }}">{{ seg.ch }}{{ seg.box }}</span>
-                  <span style="font-family:'Cormorant Garamond',serif;font-size:27px;line-height:1.35;color:#2f2419;white-space:pre-wrap;"><sc-for list="{{ seg.words }}" as="w" hint-placeholder-count="3"><span data-w="{{ w.w }}" style="color:inherit;transition:color 180ms, opacity 220ms, font-weight 180ms;">{{ w.tx }}</span></sc-for></span>
+                  <span style="font-family:'Cormorant Garamond',serif;font-size:min(27px,6.6vw);line-height:1.35;color:#2f2419;white-space:pre-wrap;"><sc-for list="{{ seg.words }}" as="w" hint-placeholder-count="3"><span data-w="{{ w.w }}" style="color:inherit;transition:color 180ms, opacity 220ms, font-weight 180ms;">{{ w.tx }}</span></sc-for></span>
                 </span>
               </sc-for>
               </div>
@@ -218,8 +218,8 @@ class Component extends DCLogic {
     if (this._C) return this._C;
     const NOTES = ['C','D♭','D','E♭','E','F','F♯','G','A♭','A','B♭','B'];
     // chord symbols as scale degrees: [semitones above the tonic, quality, bass note above the tonic]
-    const DEG = { I: [0, ''], bVII9: [10, '9'], vi: [9, 'm'], IV: [5, ''], v: [7, 'm'] };
-    const ORDER = ['I', 'bVII9', 'vi', 'IV', 'v'];
+    const DEG = { I: [0, ''], bVII69: [10, '6/9'], vi: [9, 'm'], IV: [5, ''], v: [7, 'm'] };
+    const ORDER = ['I', 'bVII69', 'vi', 'IV', 'v'];
     const GUITAR = {
       '0': [-1,3,2,0,1,0], '0m': [-1,3,5,5,4,3], '1': [-1,4,6,6,6,4], '1m': [-1,4,6,6,5,4],
       '2': [-1,-1,0,2,3,2], '2m': [-1,-1,0,2,3,1], '3': [-1,6,8,8,8,6], '3m': [-1,6,8,8,7,6],
@@ -231,23 +231,23 @@ class Component extends DCLogic {
       '0/7': [3,3,2,0,1,0], '1/8': [4,4,6,6,6,4], '2/9': [-1,0,0,2,3,2], '3/10': [-1,1,1,3,4,3],
       '4/11': [-1,2,2,1,0,0], '5/0': [-1,3,3,2,1,1], '6/1': [-1,4,4,3,2,2], '7/2': [-1,-1,0,0,0,3],
       '8/3': [-1,6,6,5,4,4], '9/4': [0,0,2,2,2,0], '10/5': [1,1,3,3,3,1], '11/6': [2,2,4,4,4,2],
-      // ninth chords
-      '09': [-1,3,2,3,3,3], '19': [-1,4,3,4,4,4], '29': [-1,5,4,5,5,5], '39': [-1,6,5,6,6,6], '49': [0,2,0,1,0,2], '59': [-1,-1,3,2,4,3], '69': [-1,-1,4,3,5,4], '79': [3,-1,0,2,0,1], '89': [-1,-1,6,5,7,6], '99': [-1,0,2,4,2,3], '109': [-1,1,0,1,1,1], '119': [-1,2,1,2,2,2]
+      // 6/9 chords without the third: root, 9, 5 and 6
+      '06/9': [-1,3,0,2,3,3], '16/9': [-1,4,-1,3,4,4], '26/9': [-1,-1,0,2,0,0], '36/9': [-1,6,-1,5,6,6], '46/9': [0,4,4,4,0,0], '56/9': [1,-1,0,0,1,-1], '66/9': [2,-1,1,1,2,-1], '76/9': [3,-1,2,2,3,-1], '86/9': [4,-1,3,3,4,-1], '96/9': [-1,0,4,4,0,0], '106/9': [-1,1,3,0,1,1], '116/9': [-1,2,-1,1,2,2]
     };
     const UKE = {
       '0': [0,0,0,3], '0m': [0,3,3,3], '1': [1,1,1,4], '1m': [1,4,4,4], '2': [2,2,2,0], '2m': [2,2,1,0],
       '3': [0,3,3,1], '3m': [3,3,2,1], '4': [4,4,4,2], '4m': [0,4,3,2], '5': [2,0,1,0], '5m': [1,0,1,3],
       '6': [3,1,2,1], '6m': [2,1,2,0], '7': [0,2,3,2], '7m': [0,2,3,1], '8': [5,3,4,3], '8m': [1,3,4,2],
       '9': [2,1,0,0], '9m': [2,0,0,0], '10': [3,2,1,1], '10m': [3,1,1,1], '11': [4,3,2,2], '11m': [4,2,2,2],
-      // ninth chords
-      '09': [0,2,0,1], '19': [1,3,1,2], '29': [2,4,2,3], '39': [0,1,1,1], '49': [1,2,2,2], '59': [2,3,3,3], '69': [3,4,4,4], '79': [2,2,1,2], '89': [3,3,2,3], '99': [0,1,0,2], '109': [1,2,1,3], '119': [2,3,2,4]
+      // 6/9 chords without the third: root, 9, 5 and 6
+      '06/9': [0,0,5,5], '16/9': [3,3,4,4], '26/9': [2,2,0,2], '36/9': [3,3,1,3], '46/9': [4,4,2,4], '56/9': [0,2,1,3], '66/9': [1,3,2,4], '76/9': [0,2,0,0], '86/9': [1,3,1,1], '96/9': [2,4,2,2], '106/9': [0,0,1,1], '116/9': [1,1,2,2]
     };
     const LYRICS = [
-      [[['I','Trust your '],['bVII9','deepest '],['I','self\u2003'],['bVII9','\u2003']],
-       [['I','Trust your '],['bVII9','deepest '],['I','self\u2003'],['bVII9','\u2003']],
+      [[['I','Trust your '],['bVII69','deepest '],['I','self\u2003'],['bVII69','\u2003']],
+       [['I','Trust your '],['bVII69','deepest '],['I','self\u2003'],['bVII69','\u2003']],
        [['','The '],['vi','only separ'],['IV','ation']],
        [['','Is the '],['I','thought of someone '],['v','else']],
-       [['I','Trust your '],['bVII9','deepest '],['I','self\u2003'],['bVII9','\u2003']]]
+       [['I','Trust your '],['bVII69','deepest '],['I','self\u2003'],['bVII69','\u2003']]]
     ];
     const STEPS = [];
     const PARTS = { S: { color: '#5f7f96', name: 'Melody', ev: [] }, A: { color: '#7d8b6a', name: 'Harmony 1', ev: [] }, T: { color: '#8a5a72', name: 'Harmony 2', ev: [] } };
@@ -294,7 +294,7 @@ class Component extends DCLogic {
   pianoEl(sym, mini) {
     const h = React.createElement, [o,q] = this.C.DEG[sym];
     const root = (this.state.key + o) % 12;
-    const tones = new Set(q === '9' ? [0, 4, 7, 10, 2].map(n => (root + n) % 12) : [root, (root + (q === 'm' ? 3 : 4)) % 12, (root + 7) % 12]);
+    const tones = new Set(q === '6/9' ? [0, 2, 7, 9].map(n => (root + n) % 12) : [root, (root + (q === 'm' ? 3 : 4)) % 12, (root + 7) % 12]);
     const W = [0,2,4,5,7,9,11], kids = [];
     for (let i = 0; i < 14; i++) {
       const pc = W[i % 7];
@@ -587,8 +587,8 @@ class Component extends DCLogic {
         { title: 'Play along with the recording', body: 'Capo on fret 3 and play D shapes. It sounds in F, just like the recording.', style: optBtn(along), pick: () => this.setState({ playOpt: 'along', showShapes: true, capoOn: true, capo: 3, key: 5, keyNote: '' }) },
         { title: 'Sing it a step higher, in G', body: 'No capo and no barre chords, and the tune sits a little higher for your voice.', style: optBtn(inG), pick: goG }
       ];
-      if (along) playDetail = 'Put your capo on fret 3 and play D · C9 · Bm · G · Am. Bm is the only barre chord. The shapes are below.';
-      if (inG) playDetail = 'You’re in G with G · F9 · Em · C · Dm. You won’t match the recording’s pitch, so sing it on your own or with friends.';
+      if (along) playDetail = 'Put your capo on fret 3 and play D · C6/9 · Bm · G · Am. Bm is the only barre chord. The shapes are below.';
+      if (inG) playDetail = 'You’re in G with G · F6/9 · Em · C · Dm. You won’t match the recording’s pitch, so sing it on your own or with friends.';
     }
     if (ins === 'ukulele') {
       playCards = [
@@ -596,15 +596,15 @@ class Component extends DCLogic {
         { title: 'Sing it a step higher, in G', body: 'The tune sits a little higher for your voice.', style: optBtn(inG), pick: goG }
       ];
       if (along) playDetail = 'Playing in F as recorded. The shapes are below.';
-      if (inG) playDetail = 'You’re in G with G · F9 · Em · C · Dm. The shapes are below.';
+      if (inG) playDetail = 'You’re in G with G · F6/9 · Em · C · Dm. The shapes are below.';
     }
     if (ins === 'piano') {
       playCards = [
         { title: 'Play along with the recording', body: 'Play in F, the key of the recording.', style: optBtn(along), pick: goF },
-        { title: 'Sing it a step higher, in G', body: 'There’s only one black key in the whole chant.', style: optBtn(inG), pick: goG }
+        { title: 'Sing it a step higher, in G', body: 'In G every chord uses white keys only.', style: optBtn(inG), pick: goG }
       ];
       if (along) playDetail = 'Playing in F as recorded. The keyboards below light up the notes.';
-      if (inG) playDetail = 'You’re in G with G · F9 · Em · C · Dm. The one black key is the E♭ in F9.';
+      if (inG) playDetail = 'You’re in G with G · F6/9 · Em · C · Dm. Every chord uses white keys only.';
     }
     const instrumentNote = '';
     const minisOn = S.showMinis && ins !== 'mic';
@@ -660,7 +660,7 @@ class Component extends DCLogic {
       boxes: this.C.ORDER.map(sym => ({ name: this.chordName(sym), el: this.diagramEl(sym) })),
       chordStyle: chordsOn ? ((minisOn && !stripMode)
         ? { display: 'flex', flexDirection: 'column', alignItems: 'stretch', textAlign: 'center', width: 'max-content', gap: '3px', minHeight: '86px', justifyContent: 'flex-end', fontSize: '17px', fontWeight: 700, color: '#cf6038', letterSpacing: '.04em', fontFamily: "'EB Garamond', serif", lineHeight: 1 }
-        : { display: 'flex', alignItems: 'center', gap: '6px', paddingRight: '12px', minHeight: '30px', fontSize: '24px', fontWeight: 700, color: '#cf6038', letterSpacing: '.02em', fontFamily: "'EB Garamond', serif", lineHeight: 1 }) : { display: 'none' },
+        : { display: 'flex', alignItems: 'center', gap: '6px', paddingRight: '12px', minHeight: '30px', fontSize: 'min(24px, 5.9vw)', fontWeight: 700, color: '#cf6038', letterSpacing: '.02em', fontFamily: "'EB Garamond', serif", lineHeight: 1 }) : { display: 'none' },
       lyricStanzas: (() => { const TOK = this.tok(); let li = -1; return LYRICS.map((stz, zi) => stz.map((line, lj) => { li++; return ({
         segs: line.map(([sym, tx], si) => ({ ch: (chordsOn && sym && !stripMode) ? this.chordName(sym) : '', box: (minisOn && !stripMode && sym) ? miniBox(sym) : null, tx, words: ((TOK.stanzas[zi] || [])[lj] || [])[si] ? TOK.stanzas[zi][lj][si].parts : [{ tx, w: -1 }] })),
         chords: stripMode ? line.filter(seg => seg[0]).map(seg => ({ ch: this.chordName(seg[0]), box: miniBox(seg[0]) })) : [],
