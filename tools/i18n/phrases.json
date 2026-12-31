@@ -27,7 +27,7 @@
    "Tune into the sensations in your body, and try looking out of the lower third of your eyes. Sink into the experience of your own body and its connection to the larger body of matter and energy.": "Spür in deinen Körper hinein und versuch, durch das untere Drittel deiner Augen zu schauen. Lass dich in deinen Körper sinken und in seine Verbindung mit dem größeren Körper aus Materie und Energie.",
    "Free to sing &amp; share · CC BY-NC 4.0 · This chant was made with someone, in a room —": "Frei zum Singen und Teilen · CC BY-NC 4.0 · Dieser Chant ist im Zusammensein mit einem Menschen entstanden ·",
    "Free to sing &amp; share · CC BY-NC 4.0 · This chant was made with someone, in a room.": "Frei zum Singen und Teilen · CC BY-NC 4.0 · Dieser Chant ist im Zusammensein mit einem Menschen entstanden.",
-   "Free to sing &amp; share · CC BY-NC 4.0 · This chant was made with Andreas —": "Frei zum Singen und Teilen · CC BY-NC 4.0 · Dieser Chant ist mit Andreas entstanden ·",
+   "This chant was made with Andreas —": "Dieser Chant ist mit Andreas entstanden ·",
    "← All chants": "← Alle Chants",
    "Play the recording": "Aufnahme abspielen",
    "Seek": "Position im Lied",
@@ -144,7 +144,14 @@
    "Du wirst geliebt · print": "Du wirst geliebt · Druckversion",
    "I Will Decide · print": "I Will Decide · Druckversion",
    "You're Amazing · print": "You're Amazing · Druckversion",
-   "You're Amazing · with Andreas": "You're Amazing · mit Andreas"
+   "You're Amazing · with Andreas": "You're Amazing · mit Andreas",
+   "with Sam{{ keyLine }}": "mit Sam{{ keyLine }}",
+   "with Sam": "mit Sam",
+   "— with Sam": "– mit Sam",
+   "This chant was made with Sam —": "Dieser Chant ist mit Sam entstanden ·",
+   "This chant was made with Sam. If you'd like one of your own —": "Dieser Chant ist mit Sam entstanden. Möchtest du auch einen?",
+   "Trust Your Deepest Self · print": "Trust Your Deepest Self · Druckversion",
+   "Trust Your Deepest Self · with Sam": "Trust Your Deepest Self · mit Sam"
   }
  },
  "pages": {},
@@ -234,7 +241,20 @@
   "Guitar shapes in B♭ as recorded — or capo 3 and play G shapes (G · C · Em · G/D · D)": "Gitarrengriffe in B♭ wie auf der Aufnahme, oder Kapo auf Bund 3 und G-Griffe (G · C · Em · G/D · D)",
   "Guitar shapes in B♭ as recorded — or capo 3 and play G shapes (G · C · F)": "Gitarrengriffe in B♭ wie auf der Aufnahme, oder Kapo auf Bund 3 und G-Griffe (G · C · F)",
   "Guitar shapes in E♭ as recorded — or capo 1 and play D shapes (A · G · D)": "Gitarrengriffe in E♭ wie auf der Aufnahme, oder Kapo auf Bund 1 und D-Griffe (A · G · D)",
-  "Guitar shapes in F as recorded — or capo 1 and play E shapes (E · A)": "Gitarrengriffe in F wie auf der Aufnahme, oder Kapo auf Bund 1 und E-Griffe (E · A)"
+  "Guitar shapes in F as recorded — or capo 1 and play E shapes (E · A)": "Gitarrengriffe in F wie auf der Aufnahme, oder Kapo auf Bund 1 und E-Griffe (E · A)",
+  "Capo on fret 3 and play D shapes. It sounds in F, just like the recording.": "Kapo auf Bund 3 und D-Griffe. Das klingt in F, genau wie die Aufnahme.",
+  "Sing it a step higher, in G": "Einen Ton höher singen, in G",
+  "No capo and no barre chords, and the tune sits a little higher for your voice.": "Ohne Kapo und ohne Barré, und die Melodie liegt etwas höher.",
+  "Put your capo on fret 3 and play D · C9 · Bm · G · Am. Bm is the only barre chord. The shapes are below.": "Setz den Kapo auf Bund 3 und spiel D · C9 · Bm · G · Am. Nur Bm ist ein Barrégriff. Die Griffe siehst du unten.",
+  "You’re in G with G · F9 · Em · C · Dm. You won’t match the recording’s pitch, so sing it on your own or with friends.": "Du spielst in G mit G · F9 · Em · C · Dm. Zur Aufnahme passt das nicht, sing es also allein oder mit Freund:innen.",
+  "Play in F, the key of the recording.": "In F, der Tonart der Aufnahme.",
+  "The tune sits a little higher for your voice.": "Die Melodie liegt etwas höher.",
+  "Playing in F as recorded. The shapes are below.": "Du spielst in F, wie auf der Aufnahme. Die Griffe siehst du unten.",
+  "You’re in G with G · F9 · Em · C · Dm. The shapes are below.": "Du spielst in G mit G · F9 · Em · C · Dm. Die Griffe siehst du unten.",
+  "There’s only one black key in the whole chant.": "Im ganzen Chant brauchst du nur eine schwarze Taste.",
+  "Playing in F as recorded. The keyboards below light up the notes.": "Du spielst in F, wie auf der Aufnahme. Unten siehst du die Töne auf der Tastatur.",
+  "You’re in G with G · F9 · Em · C · Dm. The one black key is the E♭ in F9.": "Du spielst in G mit G · F9 · Em · C · Dm. Die einzige schwarze Taste ist das E♭ in F9.",
+  "Guitar shapes in F as recorded — or capo 3 and play D shapes (D · C9 · Bm · G · Am)": "Gitarrengriffe in F wie auf der Aufnahme, oder Kapo auf Bund 3 und D-Griffe (D · C9 · Bm · G · Am)"
  },
  "keep": [
   "Agapic Chants",
@@ -350,6 +370,15 @@
   "warms my",
   "what will thr",
   "world into",
-  "your em-"
+  "your em-",
+  "Trust Your Deepest Self",
+  "Sam",
+  "chantbook:setup:trust-your-deepest-self",
+  "Trust your",
+  "deepest",
+  "The",
+  "only separ",
+  "Is the",
+  "thought of someone"
  ]
 }
